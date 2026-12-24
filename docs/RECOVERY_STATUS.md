@@ -18,6 +18,13 @@
 
 These are historical audit counts, not a fresh live query.
 
+## Newly verified configuration findings
+- Production Worker sales-ai-api is bound to the smaller sales-ai-core D1 database.
+- Staging Worker sales-ai-api-staging source uses env.DB extensively, but its current settings response did not show a D1 DB binding. This needs correction/verification before staging can be considered healthy.
+- The PhilGEPS staging Worker is bound to the main staging D1 database.
+- No TINYFISH_API_KEY secret is present on the staging Worker, and its source contains no confirmed TinyFish integration.
+- The staging Worker settings include an empty plain-text binding with a malformed key-like name; it is not a valid TinyFish secret and should be removed after confirming the settings patch safely preserves all other bindings.
+
 ## Blockers
 1. The replacement GitHub repository is public. Keep proprietary code, exports and secrets out until it is private.
 2. The Cloudflare account is at its 10-database D1 limit; a separate recovery database cannot currently be created.
